@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+}
+
+.manga-card {
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.manga-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+.manga-cover {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.manga-title {
+  min-height: 48px;
+  line-height: 1.25;
+}
+
+.manga-synopsis {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 84px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.search-controls .v-text-field {
+  flex: 1;
+}
+
+.search-button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .search-controls {
+    align-items: stretch !important;
+    flex-direction: column;
+  }
+
+  .search-button {
+    width: 100%;
+  }
+}
