@@ -25,8 +25,9 @@ function alternarResultados() {
       {{ store.error }}
     </v-alert>
 
+    <!-- PUNT 5: El GIF aparece durante la búsqueda y desaparece al terminar. -->
     <div v-if="store.loading" class="d-flex align-center ga-3 mb-4" role="status" aria-live="polite">
-      <v-progress-circular indeterminate color="primary" size="24" width="2" />
+      <img src="/loading.gif" alt="Cargando" width="48" height="48" /> <!-- Alternativa: <v-progress-circular indeterminate color="primary" size="24" width="2" />-->
       <span>Buscando mangas...</span>
     </div>
 

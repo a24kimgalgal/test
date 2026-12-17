@@ -9,7 +9,8 @@ una pantalla directa de búsqueda y otra pantalla sencilla para los favoritos.
 - `cmpFiltre` usa Composition API, `ref`, `v-model` y un evento `submit`.
 - `paginaBuscar` inicia la búsqueda y controla el estado compartido mediante Pinia.
 - `communicationManager` consulta la API con `fetch`, `async/await` y parámetros URL.
-- Vuetify muestra el indicador de carga; el botón permite mostrar u ocultar los resultados.
+- **Punto 5:** `public/loading.gif` se muestra mientras `loading` está activo y desaparece al finalizar la búsqueda.
+- El botón permite mostrar u ocultar los resultados.
 - Los botones de las fichas emiten eventos para agregar o quitar favoritos.
 
 ## Ejecutar
