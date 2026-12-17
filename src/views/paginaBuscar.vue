@@ -1,16 +1,23 @@
 <script setup>
+import { ref } from 'vue'
 import { useMangasStore } from '@/stores/mangas'
 import cmpFiltre from '@/components/cmpFiltre.vue'
 import cmpFitxaManga from '@/components/cmpFitxaManga.vue'
 
 const store = useMangasStore()
+const mostrarGif = ref(true)
 
 function buscar(query) {
+  mostrarGif.value = true
   store.buscar(query)
 }
 
 function alternarResultados() {
   store.showResults = !store.showResults
+}
+
+function alternarGif() {
+  mostrarGif.value = !mostrarGif.value
 }
 </script>
 
@@ -25,10 +32,15 @@ function alternarResultados() {
       {{ store.error }}
     </v-alert>
 
-    <!-- PUNT 5: El GIF aparece durante la búsqueda y desaparece al terminar. -->
-    <div v-if="store.loading" class="d-flex align-center ga-3 mb-4" role="status" aria-live="polite">
-      <img src="/loading.gif" alt="Cargando" width="48" height="48" /> <!-- Alternativa: <v-progress-circular indeterminate color="primary" size="24" width="2" />-->
-      <span>Buscando mangas...</span>
+    <!-- PUNT 5: Se puede ocultar o volver a mostrar el GIF mientras se busca. -->
+    <div v-if="store.loading" class="d-flex align-center ga-3 mb-4">
+      <div class="d-flex align-center ga-3" role="status" aria-live="polite">
+        <img v-if="mostrarGif" src="/loading.gif" alt="Cargando" width="48" height="48" /> <!-- Alternativa: <v-progress-circular indeterminate color="primary" size="24" width="2" />-->
+        <span>Buscando mangas...</span>
+      </div>
+      <v-btn variant="text" size="small" class="text-none" @click="alternarGif">
+        {{ mostrarGif ? 'Ocultar GIF' : 'Mostrar GIF' }}
+      </v-btn>
     </div>
 
     <div v-if="store.searched" class="mb-4">
