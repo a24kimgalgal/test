@@ -1,6 +1,5 @@
 import './assets/main.css'
 import 'vuetify/styles'
-import '@mdi/font/css/materialdesignicons.css'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { createVuetify } from 'vuetify'
@@ -9,7 +8,6 @@ import * as directives from 'vuetify/directives'
 import App from './App.vue'
 import router from './router'
 
-// PUNT 13: S'inicialitza l'aplicació i s'activen els plugins Pinia i Vue Router.
 const app = createApp(App)
 const vuetify = createVuetify({
   components,
@@ -19,10 +17,10 @@ const vuetify = createVuetify({
     themes: {
       light: {
         colors: {
-          primary: '#4F46E5',
-          secondary: '#64748B',
+          primary: '#455a64',
+          secondary: '#607d8b',
           surface: '#FFFFFF',
-          background: '#F5F7FB'
+          background: '#FFFFFF'
         }
       }
     }

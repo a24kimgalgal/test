@@ -8,50 +8,53 @@ const store = useMangasStore()
 function buscar(query) {
   store.buscar(query)
 }
+
+function alternarResultados() {
+  store.showResults = !store.showResults
+}
 </script>
 
 <template>
   <section>
-    <h1 class="text-h4 font-weight-bold mb-2">Buscar mangas</h1>
-    <p class="text-body-1 text-medium-emphasis mb-6">Encuentra títulos y consulta su información.</p>
+    <h1 class="text-h5 font-weight-medium mb-1">Buscar mangas</h1>
+    <p class="text-body-2 text-medium-emphasis mb-5">Busca títulos en el catálogo de Kitsu.</p>
 
-    <cmpFiltre @buscar="buscar">Filtro de manga</cmpFiltre>
+    <cmpFiltre @buscar="buscar" />
 
-    <v-alert v-if="store.error" type="error" variant="tonal" class="mb-4">
+    <v-alert v-if="store.error" type="error" variant="outlined" class="mb-4">
       {{ store.error }}
     </v-alert>
 
-    <!-- PUNT 5: GIF que mostra l'estat de càrrega de manera visible. -->
-    <div v-if="store.loading" class="d-flex align-center ga-3 mb-4">
-      <v-img src="/loading.gif" alt="Cargando" width="48" height="48" />
-      Buscando mangas...
+    <div v-if="store.loading" class="d-flex align-center ga-3 mb-4" role="status" aria-live="polite">
+      <v-progress-circular indeterminate color="primary" size="24" width="2" />
+      <span>Buscando mangas...</span>
     </div>
 
-    <!-- PUNT 6: El resultat final només es mostra quan l'usuari activa el botó. -->
     <div v-if="store.searched" class="mb-4">
       <v-btn
-        color="secondary"
-        :prepend-icon="store.showResults ? 'mdi-eye-off' : 'mdi-eye'"
-        @click="store.showResults = !store.showResults"
+        variant="outlined"
+        class="text-none"
+        @click="alternarResultados"
       >
         {{ store.showResults ? 'Ocultar resultados' : 'Mostrar resultados' }}
       </v-btn>
     </div>
 
-    <section v-if="store.showResults">
-      <v-alert v-if="store.mangas.length === 0" type="info" variant="tonal">
+    <section v-if="store.showResults" aria-live="polite">
+      <v-alert v-if="store.mangas.length === 0" type="info" variant="outlined">
         No se encontraron mangas con ese nombre.
       </v-alert>
-      <v-row v-else>
+      <v-row v-else dense>
         <v-col
           v-for="manga in store.mangas"
           :key="manga.id"
           cols="12"
           sm="6"
-          md="4"
+          md="6"
         >
           <cmpFitxaManga
             :manga="manga"
+            :favorito="store.esFavorito(manga.id)"
             @agregarFavorito="store.agregarFavorito"
             @eliminarFavorito="store.eliminarFavorito"
           />
